@@ -174,10 +174,10 @@ private fun PreviewTile(slot: ConceptSlot?, modifier: Modifier) {
 }
 
 @Composable
-fun Shimmer(modifier: Modifier) {
+fun Shimmer(modifier: Modifier, color: Color = NodirColors.SurfaceAlt) {
     val t = rememberInfiniteTransition(label = "shimmer")
     val a by t.animateFloat(0.25f, 0.7f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "alpha")
-    Box(modifier.alpha(a).background(NodirColors.SurfaceAlt))
+    Box(modifier.alpha(a).background(color))
 }
 
 @Composable
