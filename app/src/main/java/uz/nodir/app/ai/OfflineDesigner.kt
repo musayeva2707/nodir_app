@@ -430,8 +430,8 @@ object OfflineDesigner {
 
     private fun chainCurve(left: Double, right: Double, bottomY: Double, dash: Boolean = true): String {
         val extra = if (dash) " stroke-dasharray=\"7 3\"" else ""
-        return "<path fill=\"none\" stroke=\"url(#metalShade)\" stroke-width=\"4\" stroke-linecap=\"round\"$extra d=\"M${f(left)},0 C${f(left + 10)},${f(bottomY * 0.6)} ${f(200 - 70)},${f(bottomY)} 200,${f(bottomY)}\"/>" +
-            "<path fill=\"none\" stroke=\"url(#metalShade)\" stroke-width=\"4\" stroke-linecap=\"round\"$extra d=\"M${f(right)},0 C${f(right - 10)},${f(bottomY * 0.6)} ${f(200 + 70)},${f(bottomY)} 200,${f(bottomY)}\"/>"
+        return "<path fill=\"none\" stroke=\"url(#metalShade)\" stroke-width=\"4\" stroke-linecap=\"round\"$extra d=\"M${f(left)},0 C${f(left + 10)},${f(bottomY * 0.6)} ${f(130.0)},${f(bottomY)} 200,${f(bottomY)}\"/>" +
+            "<path fill=\"none\" stroke=\"url(#metalShade)\" stroke-width=\"4\" stroke-linecap=\"round\"$extra d=\"M${f(right)},0 C${f(right - 10)},${f(bottomY * 0.6)} ${f(270.0)},${f(bottomY)} 200,${f(bottomY)}\"/>"
     }
 
     private fun pendant(p: OfflineParams, withStonesOnChain: Boolean): String {
