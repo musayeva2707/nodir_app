@@ -512,6 +512,15 @@ class StudioViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** A picture attached in chat: decoded like an upload, then sent as the customer's message. */
+    fun sendChatImage(uri: Uri, caption: String = "") {
+        viewModelScope.launch {
+            val img = withContext(Dispatchers.IO) { decode(uri) }
+            if (img == null) { notice("That picture couldn't be opened. Use JPG, PNG or HEIC up to 10 MB."); return@launch }
+            sendChat(caption.ifBlank { "Here's a picture for reference." }, listOf(img))
+        }
+    }
+
     /** "Show me": four designs inline in the chat. */
     fun showMe() {
         if (!canGenerate()) return
